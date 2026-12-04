@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;700&display=swap');
+@import "tailwindcss" source(none);
+@source "../index.html";
+
+@theme {
+    --color-*: initial;
+    --color-white: #fff;
+    --color-ink: #262626;
+    --color-sub: #666;
+    --color-faint: #888;
+    --color-panel: #f4f4f2;
+    --color-line: #e6e6e6;
+    --color-line-strong: #d8d8d3;
+    --color-link: #1d4e7a;
+    --font-sans: 'IBM Plex Sans JP', sans-serif;
+}
+
+@layer base {
+    html { @apply scroll-smooth; scroll-padding-top: 24px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { @apply bg-white font-sans text-[15px] leading-[1.85] text-ink; overflow-wrap: anywhere; }
+    a { @apply text-link underline underline-offset-3; text-decoration-thickness: 1px; }
+    h1 { @apply text-2xl font-bold leading-snug tracking-wider; }
+    h2 { @apply mb-5 border-b-2 border-ink pb-2.5 text-[21px] font-bold; }
+    h3 { @apply text-[15.5px] font-bold; }
+    img { @apply h-auto w-full; }
+}
+
+@layer components {
+    /* 全体：左に名前と目次、右に本文 */
+    .layout { @apply min-h-screen min-[801px]:grid min-[801px]:grid-cols-[280px_minmax(0,1fr)]; }
+    aside { @apply border-b border-line-strong bg-panel min-[801px]:border-r min-[801px]:border-b-0; }
+    .side-inner { @apply px-5 pt-8 pb-5 min-[801px]:sticky min-[801px]:top-0 min-[801px]:max-h-screen min-[801px]:overflow-auto min-[801px]:px-8 min-[801px]:py-12; }
+    .romaji { @apply text-[13px] text-sub; }
+    .role { @apply mt-3 text-sm; }
+    aside nav { @apply mt-5 mb-3 flex flex-wrap gap-x-5 min-[801px]:my-8 min-[801px]:block min-[801px]:border-t min-[801px]:border-line-strong; }
+    aside nav a { @apply block py-1 text-sm text-ink no-underline hover:text-link hover:underline min-[801px]:border-b min-[801px]:border-line-strong min-[801px]:py-2; }
+    .contact { @apply text-[12.5px] leading-loose; }
+    .contact br { @apply max-[800px]:hidden; }
+
+    main { @apply w-full max-w-[820px] px-5 pt-9 pb-20 min-[801px]:px-14 min-[801px]:pt-12 min-[801px]:pb-30; }
+    section + section { @apply mt-14 min-[801px]:mt-20; }
+    .sub-text { @apply mt-1 text-[13px] text-sub; }
+    .subheading { @apply mt-10 mb-1; }
+
+    /* 左に年、右に内容 */
+    .row { @apply grid gap-x-5 gap-y-0.5 border-b border-line py-3 min-[801px]:grid-cols-[96px_minmax(0,1fr)]; }
+    .row-key { @apply text-sub tabular-nums empty:hidden min-[801px]:empty:block; }
+    .title { @apply font-bold leading-relaxed; }
+    .awards li { @apply grid grid-cols-[52px_1fr]; }
+    .awards span { @apply text-[13px] text-faint tabular-nums; }
+
+    /* 制作物 */
+    .works { @apply grid gap-x-6 min-[801px]:grid-cols-2; }
+    .works li { @apply grid grid-cols-[64px_minmax(0,1fr)] content-start gap-3 border-b border-line py-2.5; }
+    .thumb { @apply mt-[3px] block self-start border border-line-strong; }
+    .thumb img { @apply aspect-4/3 object-cover object-top; }
+    .works h3 { @apply text-sm leading-relaxed; }
+    .works p { @apply text-[12.5px] leading-relaxed; }
+    .works .work-links { @apply mt-0.5 flex flex-wrap gap-x-2.5 text-xs; }
+
+    /* デザイン */
+    .gallery { @apply mt-6 columns-2 gap-4 min-[801px]:columns-3; }
+    .gallery figure { @apply mb-4 break-inside-avoid; }
+    figure > a { @apply block border border-line-strong; }
+    figcaption { @apply mt-1 text-xs text-sub; }
+
+    /* メールアドレスの収集対策 */
+    .reverse { direction: rtl; unicode-bidi: bidi-override; }
+    .atmark { font-size: 0; }
+    .atmark::after { content: "@"; font-size: 12.5px; }
+    .dot { display: inline-block; width: 0.7ex; }
+}
