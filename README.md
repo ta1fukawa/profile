@@ -1,4 +1,4 @@
-Please see [https://ta1fukawa.github.io/profile/](https://ta1fukawa.github.io/profile/). (Only Japanese)
+My portfolio site (in Japanese): https://ta1fukawa.github.io/profile/
 
 ## 編集方法
 
